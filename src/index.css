@@ -1,0 +1,210 @@
+@import '@astryxdesign/theme-neutral/fonts.css';
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+
+:root {
+  --tiffany: #0abab5;
+  --tiffany-light: #81d8d0;
+}
+
+body {
+  font-family: var(--font-family-body, system-ui, -apple-system, 'PingFang HK', 'Microsoft JhengHei', sans-serif);
+  margin: 0;
+  background: radial-gradient(circle at top, #1f2937, #020617);
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.app-header h1 {
+  font-size: 26px;
+  margin: 0;
+  color: #f3f4f6;
+  letter-spacing: 0.02em;
+}
+
+.app-sub {
+  color: #9ca3af;
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.tiffany-rule {
+  height: 3px;
+  background: var(--tiffany);
+  border-radius: 2px;
+  margin: 12px 0 10px;
+}
+
+.formula-line {
+  color: #9ca3af;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin: 0 0 18px;
+  overflow-wrap: break-word;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.layout > .no-print {
+  position: sticky;
+  top: 20px;
+}
+
+.card-title {
+  font-size: 17px;
+  margin: 0 0 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.pill-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.error-box {
+  margin-top: 16px;
+}
+
+.live-note {
+  color: #6b7280;
+  font-size: 13px;
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+
+.results-head .card-title {
+  margin: 0;
+}
+
+.results-meta {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.num,
+.joint-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+
+.joint-num {
+  color: #b45309;
+  font-weight: 700;
+}
+
+.summary-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 12px;
+  padding-top: 10px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.empty-state {
+  color: #6b7280;
+  padding: 18px 4px;
+  text-align: center;
+}
+
+.print-summary {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .layout > .no-print {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .app-shell {
+    padding: 16px 12px 48px;
+  }
+}
+
+/* ---------- print: 只印結果表，黑白乾淨版 ---------- */
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .app-shell {
+    max-width: none;
+    padding: 0;
+  }
+  .app-header h1 {
+    color: #111;
+  }
+  .app-sub,
+  .formula-line {
+    color: #333;
+  }
+  .layout {
+    display: block;
+  }
+  .print-summary {
+    display: block;
+    font-size: 13px;
+    color: #111;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .joint-num {
+    color: #111;
+  }
+}
