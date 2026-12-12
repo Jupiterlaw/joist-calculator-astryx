@@ -1,5 +1,4 @@
 import {useMemo, useState} from 'react';
-import {Badge} from '@astryxdesign/core/Badge';
 import {Banner} from '@astryxdesign/core/Banner';
 import {Button} from '@astryxdesign/core/Button';
 import {Card} from '@astryxdesign/core/Card';
@@ -16,12 +15,12 @@ interface FieldDef {
 }
 
 const FIELDS: FieldDef[] = [
-  {key: 'lengthSite', label: 'Site length (mm)', description: 'L — 施工場地總長度'},
-  {key: 'lengthBoard', label: 'Board length (mm)', description: 'B — 每塊地板長度'},
-  {key: 'widthJoist', label: 'Joist width (mm)', description: 'W — 龍骨闊度'},
-  {key: 'maxSpacing', label: 'Max spacing (mm)', description: '≤ — 最大允許間距'},
-  {key: 'edgeOffset', label: 'Edge offset (mm)', description: '↔ — 第一條龍骨離板端邊距'},
-  {key: 'boardGap', label: 'Board gap (mm)', description: '␣ — 板與板之間隙'},
+  {key: 'lengthSite', label: 'L · Site length (mm)', description: 'L — 施工場地總長度'},
+  {key: 'lengthBoard', label: 'B · Board length (mm)', description: 'B — 每塊地板長度'},
+  {key: 'widthJoist', label: 'W · Joist width (mm)', description: 'W — 龍骨闊度'},
+  {key: 'maxSpacing', label: '≤ · Max spacing (mm)', description: '≤ — 最大允許間距'},
+  {key: 'edgeOffset', label: '↔ · Edge offset (mm)', description: '↔ — 第一條龍骨離板端邊距'},
+  {key: 'boardGap', label: '␣ · Board gap (mm)', description: '␣ — 板與板之間隙'},
 ];
 
 const DEFAULTS: Record<FieldDef['key'], string> = {
@@ -72,7 +71,7 @@ export default function App() {
   const columns: TableColumn<JoistRow>[] = [
     {
       key: 'number',
-      header: 'Joist #',
+      header: 'Joist',
       width: proportional(1),
       renderCell: r =>
         r.isJoint ? (
@@ -81,37 +80,61 @@ export default function App() {
           <span className="num">{r.number}</span>
         ),
     },
-    {key: 'boardIndex', header: 'Board #', width: proportional(1), renderCell: r => num(r, String(r.boardIndex))},
-    {key: 'segIndex', header: 'Seg #', width: proportional(1), renderCell: r => num(r, String(r.segIndex))},
-    {key: 'left', header: 'Left (mm)', width: proportional(1), renderCell: r => num(r, r.left)},
-    {key: 'center', header: 'Center (mm)', width: proportional(1), renderCell: r => num(r, r.center)},
-    {key: 'right', header: 'Right (mm)', width: proportional(1), renderCell: r => num(r, r.right)},
+    {key: 'boardIndex', header: 'Board', width: proportional(1), renderCell: r => num(r, String(r.boardIndex))},
+    {key: 'segIndex', header: 'Seg', width: proportional(1), renderCell: r => num(r, String(r.segIndex))},
+    {key: 'left', header: 'Left', width: proportional(1), renderCell: r => num(r, r.left)},
+    {key: 'center', header: 'Center', width: proportional(1), renderCell: r => num(r, r.center)},
+    {key: 'right', header: 'Right', width: proportional(1), renderCell: r => num(r, r.right)},
   ];
 
   return (
     <div className="app-shell">
       <header className="app-header">
         <div>
+          <p className="eyebrow">‹ Jupiter's Design Limited</p>
           <h1>Joist Layout Calculator</h1>
-          <p className="app-sub">龍骨佈局計算器 — Jupiter's Design Limited</p>
+          <p className="app-sub">龍骨佈局計算器</p>
         </div>
-        <Badge variant="neutral" label="Formula Mode" />
       </header>
-      <div className="tiffany-rule" />
-      <p className="formula-line">
-        center(m,k) = (segmentLength × k + edgeOffset) + m × (boardLength + gap)
-      </p>
+      <div className="pro-badge" aria-label="Formula Mode">
+        Pro
+      </div>
 
       <div className="layout">
-        <div className="no-print">
-          <Card padding={4}>
-            <h2 className="card-title">輸入參數</h2>
+        <div className="no-print phone-card">
+          <Card padding={4} elevation="high">
+            <h2 className="card-title">My layout</h2>
+            <div className="balance-card">
+              <span className="balance-label">Current layout</span>
+              {result.rows.length > 0 && result.segmentLength !== null ? (
+                <>
+                  <span className={result.spacingOk ? 'balance-status' : 'balance-status warn'}>
+                    {result.spacingOk ? '✓ spacing OK' : '⚠ over max spacing'}
+                  </span>
+                  <div className="balance-value">
+                    {result.rows.length}
+                    <span> joists</span>
+                  </div>
+                  <div className="balance-meta">
+                    Segment {result.segmentLength.toFixed(1)} mm (n={result.nSeg}) · Max{' '}
+                    {parseFloat(values.maxSpacing).toFixed(0)} mm
+                  </div>
+                </>
+              ) : (
+                <div className="balance-value">
+                  —<span> joists</span>
+                </div>
+              )}
+            </div>
+            <p className="formula-line">
+              center(m,k) = (segmentLength × k + edgeOffset) + m × (boardLength + gap)
+            </p>
+            <h3 className="section-title">輸入參數</h3>
             <div className="form-grid">
               {FIELDS.map(f => (
                 <TextInput
                   key={f.key}
                   label={f.label}
-                  description={f.description}
                   value={values[f.key]}
                   inputMode="decimal"
                   onChange={v => setValues(prev => ({...prev, [f.key]: v}))}
@@ -120,24 +143,37 @@ export default function App() {
             </div>
             <div className="btn-row">
               <Button
-                label={copied ? '✅ Copied!' : '📋 Copy CSV'}
+                label={copied ? '✅ Copied!' : 'Copy CSV'}
                 variant="secondary"
+                size="lg"
+                width="100%"
                 isDisabled={!result.rows.length}
                 onClick={copyCSV}
               />
-              <Button label="▶ Calculate" variant="primary" onClick={() => setCalcTick(t => t + 1)} />
-              <Button label="🖨 列印" variant="secondary" onClick={() => window.print()} />
+              <Button
+                label="Calculate"
+                variant="primary"
+                size="lg"
+                width="100%"
+                onClick={() => setCalcTick(t => t + 1)}
+              />
             </div>
             {result.rows.length > 0 && result.segmentLength !== null && (
-              <div className="pill-row">
-                <Badge
-                  variant={result.spacingOk ? 'success' : 'warning'}
-                  label={`Segment ${result.segmentLength.toFixed(1)} mm (n=${result.nSeg})`}
-                />
-                <Badge variant="neutral" label={`Max ${parseFloat(values.maxSpacing).toFixed(0)} mm`} />
-                <Badge variant="neutral" label={`Joists ${result.rows.length}`} />
-                <Badge variant="neutral" label={`Boards ${result.boardCount}`} />
-                <Badge variant={result.jointCount > 0 ? 'warning' : 'neutral'} label={`Joints ★ ${result.jointCount}`} />
+              <div className="tile-row">
+                <div className="stat-tile">
+                  <span className="tile-icon" aria-hidden="true">
+                    ↑
+                  </span>
+                  <span className="tile-value">{result.boardCount}</span>
+                  <span className="tile-label">Boards</span>
+                </div>
+                <div className="stat-tile">
+                  <span className="tile-icon" aria-hidden="true">
+                    ↓
+                  </span>
+                  <span className="tile-value">★ {result.jointCount}</span>
+                  <span className="tile-label">Board joints</span>
+                </div>
               </div>
             )}
             {result.error && (
@@ -149,11 +185,18 @@ export default function App() {
           </Card>
         </div>
 
-        <Card padding={4}>
-          <div className="results-head">
-            <h2 className="card-title">Layout Table — Joist Positions</h2>
-            <span className="results-meta">{result.meta}</span>
-          </div>
+        <div className="phone-card results-card">
+          <Card padding={4} elevation="high">
+            <div className="results-head">
+              <div>
+                <h2 className="card-title">Joist positions</h2>
+                <span className="results-meta">{result.meta} · positions in mm</span>
+              </div>
+              <div className="results-actions no-print">
+                <span className="sort-note">Sort by position</span>
+                <Button label="🖨 列印" variant="secondary" size="sm" onClick={() => window.print()} />
+              </div>
+            </div>
           {result.rows.length > 0 ? (
             <>
               <div className="print-summary">
@@ -176,10 +219,11 @@ export default function App() {
                 </span>
               </div>
             </>
-          ) : (
-            <p className="empty-state">{result.emptyMessage ?? '請輸入參數。'}</p>
-          )}
-        </Card>
+            ) : (
+              <p className="empty-state">{result.emptyMessage ?? '請輸入參數。'}</p>
+            )}
+          </Card>
+        </div>
       </div>
     </div>
   );

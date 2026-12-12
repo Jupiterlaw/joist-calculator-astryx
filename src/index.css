@@ -3,95 +3,296 @@
 @import '@astryxdesign/core/astryx.css';
 @import '@astryxdesign/theme-neutral/theme.css';
 
-:root {
-  --tiffany: #0abab5;
-  --tiffany-light: #81d8d0;
+/*
+ * 視覺參考：藍底 + 白色浮動圓角卡嘅手機銀行介面。
+ * 只覆寫主題變數同版面，計算邏輯（calc.ts）一字不改。
+ */
+[data-astryx-theme] {
+  --color-accent: #1f8cff;
+  --color-on-accent: #ffffff;
+  --color-info: #1f8cff;
+  --color-text-info: #1473d6;
+  --color-text-primary: #1c2a5e;
+  --color-text-secondary: #7c87a6;
+  --color-icon-primary: #1c2a5e;
+  --color-icon-secondary: #7c87a6;
+  --color-background-card: #f8faff;
+  --color-background-surface: #ffffff;
+  --color-background-muted: #edf1fa;
+  --color-background-body: #6f8ff2;
+  --color-border: rgba(28, 42, 94, 0.08);
+  --color-border-control: #dbe3f5;
+  --color-border-emphasized: #dbe3f5;
+  --color-success: #1da06a;
+  --color-text-success: #1da06a;
+  --radius-container: 28px;
+  --radius-element: 14px;
 }
 
 body {
   font-family: var(--font-family-body, system-ui, -apple-system, 'PingFang HK', 'Microsoft JhengHei', sans-serif);
   margin: 0;
-  background: radial-gradient(circle at top, #1f2937, #020617);
   min-height: 100vh;
+  color: #1c2a5e;
+  background:
+    radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.35), transparent 42%),
+    radial-gradient(circle at 105% 110%, rgba(31, 140, 255, 0.45), transparent 48%),
+    linear-gradient(145deg, #82a2ff 0%, #6f8ff2 48%, #5d7de9 100%);
+  background-attachment: fixed;
 }
 
 .app-shell {
-  max-width: 1180px;
+  position: relative;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 24px 20px 64px;
+  padding: 36px 24px 72px;
 }
 
+/* ---------- header on blue ---------- */
 .app-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 8px 16px;
+  padding-right: 150px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #8ff5c8;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .app-header h1 {
-  font-size: 26px;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.15;
   margin: 0;
-  color: #f3f4f6;
-  letter-spacing: 0.02em;
+  color: #ffffff;
+  letter-spacing: 0.01em;
 }
 
 .app-sub {
-  color: #9ca3af;
-  font-size: 14px;
-  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  margin: 6px 0 0;
 }
 
-.tiffany-rule {
-  height: 3px;
-  background: var(--tiffany);
-  border-radius: 2px;
-  margin: 12px 0 10px;
+/* 圖片右上角凸出嚟嘅藍色 Pro 徽章 */
+.pro-badge {
+  position: absolute;
+  top: 30px;
+  right: 24px;
+  z-index: 3;
+  background: linear-gradient(145deg, #1da1ff, #1287f5);
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 20px 34px;
+  border-radius: 20px;
+  box-shadow: 0 18px 36px rgba(18, 80, 180, 0.38);
 }
 
-.formula-line {
-  color: #9ca3af;
-  font-size: 13px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  margin: 0 0 18px;
-  overflow-wrap: break-word;
-}
-
+/* ---------- two floating phone cards ---------- */
 .layout {
   display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 20px;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 28px;
   align-items: start;
+  margin-top: 30px;
 }
 
 .layout > .no-print {
   position: sticky;
-  top: 20px;
+  top: 24px;
+}
+
+.phone-card > div {
+  border-radius: 28px;
+  border: none;
+  background: #f8faff;
+  box-shadow: 0 30px 70px rgba(31, 52, 130, 0.3);
+  padding: 28px;
 }
 
 .card-title {
-  font-size: 17px;
-  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1c2a5e;
+  margin: 0 0 18px;
 }
 
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c2a5e;
+  margin: 22px 0 12px;
+}
+
+/* 結餘卡：大數字摘要 */
+.balance-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: 0 10px 28px rgba(28, 42, 94, 0.08);
+}
+
+.balance-label {
+  display: block;
+  font-size: 13px;
+  color: #7c87a6;
+}
+
+.balance-status {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1da06a;
+}
+
+.balance-status.warn {
+  color: #d97706;
+}
+
+.balance-value {
+  margin-top: 4px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #1c2a5e;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-value span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #7c87a6;
+}
+
+.balance-meta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #7c87a6;
+  font-variant-numeric: tabular-nums;
+}
+
+.formula-line {
+  color: #93a0bd;
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin: 14px 2px 0;
+  overflow-wrap: break-word;
+  line-height: 1.55;
+}
+
+/* ---------- inputs as light rows ---------- */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 14px 12px;
 }
 
+.form-grid label {
+  color: #1c2a5e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-grid input {
+  background: #edf1fa;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  min-height: 50px;
+  padding: 0 14px;
+  color: #1c2a5e;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+}
+
+.form-grid input:focus {
+  background: #ffffff;
+  border-color: #1f8cff;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(31, 140, 255, 0.16);
+}
+
+/* ---------- Request / Pay pill buttons ---------- */
 .btn-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.btn-row button {
+  border-radius: 999px;
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.btn-row button:first-child {
+  background: #ffffff;
+  border: 1.5px solid #bcd6ff;
+  color: #2b7fff;
+  box-shadow: none;
+}
+
+.btn-row button:last-child {
+  background: linear-gradient(145deg, #3d8bff, #2b6ff2);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(43, 111, 242, 0.35);
+}
+
+.btn-row button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+/* ---------- Send / Request stat tiles ---------- */
+.tile-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
   margin-top: 18px;
 }
 
-.pill-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 16px;
+.stat-tile {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 18px 12px 16px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(28, 42, 94, 0.07);
+}
+
+.tile-icon {
+  display: block;
+  color: #2b7fff;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.tile-value {
+  display: block;
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1c2a5e;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-label {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: #7c87a6;
 }
 
 .error-box {
@@ -99,19 +300,20 @@ body {
 }
 
 .live-note {
-  color: #6b7280;
-  font-size: 13px;
-  margin: 14px 0 0;
-  line-height: 1.5;
+  color: #93a0bd;
+  font-size: 12.5px;
+  margin: 16px 2px 0;
+  line-height: 1.55;
 }
 
+/* ---------- results as transaction list ---------- */
 .results-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 6px 14px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .results-head .card-title {
@@ -119,8 +321,69 @@ body {
 }
 
 .results-meta {
-  color: #6b7280;
-  font-size: 14px;
+  display: block;
+  margin-top: 3px;
+  color: #7c87a6;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sort-note {
+  color: #1da06a;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.results-actions button {
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #dbe3f5;
+  color: #2b7fff;
+  font-weight: 700;
+}
+
+.results-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-card th {
+  color: #93a0bd;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: right;
+  padding: 12px 10px 8px;
+  border-bottom: 1px solid #e6ebf7;
+  background: transparent;
+}
+
+.results-card td {
+  color: #1c2a5e;
+  font-size: 15px;
+  text-align: right;
+  padding: 11px 10px;
+  border-bottom: 1px solid #eef2fa;
+  background: transparent;
+}
+
+.results-card th:first-child,
+.results-card td:first-child {
+  text-align: left;
+  font-weight: 700;
+}
+
+.results-card tbody tr:hover td {
+  background: #f0f5ff;
 }
 
 .num,
@@ -130,8 +393,8 @@ body {
 }
 
 .joint-num {
-  color: #b45309;
-  font-weight: 700;
+  color: #1473d6;
+  font-weight: 800;
 }
 
 .summary-footer {
@@ -139,16 +402,14 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 6px 14px;
-  border-top: 1px solid #e5e7eb;
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 14px;
   font-size: 13px;
-  color: #6b7280;
+  color: #7c87a6;
 }
 
 .empty-state {
-  color: #6b7280;
-  padding: 18px 4px;
+  color: #7c87a6;
+  padding: 28px 4px;
   text-align: center;
 }
 
@@ -156,7 +417,7 @@ body {
   display: none;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
   }
@@ -165,46 +426,87 @@ body {
   }
 }
 
-@media (max-width: 480px) {
-  .form-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+@media (max-width: 560px) {
   .app-shell {
-    padding: 16px 12px 48px;
+    padding: 24px 14px 48px;
+  }
+  .app-header {
+    padding-right: 104px;
+  }
+  .pro-badge {
+    top: 20px;
+    right: 14px;
+    font-size: 20px;
+    padding: 14px 22px;
+    border-radius: 16px;
+  }
+  .phone-card > div {
+    padding: 22px 18px;
+    border-radius: 24px;
+  }
+  .form-grid {
+    gap: 12px 10px;
+  }
+  .balance-value {
+    font-size: 38px;
+  }
+  .results-card th,
+  .results-card td {
+    padding-left: 6px;
+    padding-right: 6px;
+    font-size: 13.5px;
+  }
+  .sort-note {
+    display: none;
   }
 }
 
 /* ---------- print: 只印結果表，黑白乾淨版 ---------- */
 @media print {
   body {
-    background: #fff;
+    background: #ffffff;
   }
-  .no-print {
+  .no-print,
+  .pro-badge {
     display: none !important;
   }
   .app-shell {
     max-width: none;
     padding: 0;
   }
-  .app-header h1 {
-    color: #111;
+  .app-header {
+    padding-right: 0;
   }
+  .app-header h1,
+  .card-title {
+    color: #111111;
+  }
+  .eyebrow,
   .app-sub,
-  .formula-line {
-    color: #333;
+  .results-meta {
+    color: #333333;
   }
   .layout {
     display: block;
+    margin-top: 12px;
+  }
+  .phone-card > div {
+    box-shadow: none;
+    background: #ffffff;
+    padding: 0;
   }
   .print-summary {
     display: block;
     font-size: 13px;
-    color: #111;
+    color: #111111;
     margin-bottom: 12px;
     line-height: 1.6;
   }
+  .results-card th,
+  .results-card td {
+    color: #111111;
+  }
   .joint-num {
-    color: #111;
+    color: #111111;
   }
 }
