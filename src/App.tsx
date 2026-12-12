@@ -15,12 +15,12 @@ interface FieldDef {
 }
 
 const FIELDS: FieldDef[] = [
-  {key: 'lengthSite', label: 'L · Site length (mm)', description: 'L — 施工場地總長度'},
-  {key: 'lengthBoard', label: 'B · Board length (mm)', description: 'B — 每塊地板長度'},
-  {key: 'widthJoist', label: 'W · Joist width (mm)', description: 'W — 龍骨闊度'},
-  {key: 'maxSpacing', label: '≤ · Max spacing (mm)', description: '≤ — 最大允許間距'},
-  {key: 'edgeOffset', label: '↔ · Edge offset (mm)', description: '↔ — 第一條龍骨離板端邊距'},
-  {key: 'boardGap', label: '␣ · Board gap (mm)', description: '␣ — 板與板之間隙'},
+  {key: 'lengthSite', label: 'L · Site length', description: 'L — 施工場地總長度'},
+  {key: 'lengthBoard', label: 'B · Board length', description: 'B — 每塊地板長度'},
+  {key: 'widthJoist', label: 'W · Joist width', description: 'W — 龍骨闊度'},
+  {key: 'maxSpacing', label: 'M · Max spacing', description: '≤ — 最大允許間距'},
+  {key: 'edgeOffset', label: 'E · Edge offset', description: '↔ — 第一條龍骨離板端邊距'},
+  {key: 'boardGap', label: 'G · Board gap', description: '␣ — 板與板之間隙'},
 ];
 
 const DEFAULTS: Record<FieldDef['key'], string> = {
@@ -72,7 +72,7 @@ export default function App() {
     {
       key: 'number',
       header: 'Joist',
-      width: proportional(1),
+      width: proportional(0.7, {minWidth: 38}),
       renderCell: r =>
         r.isJoint ? (
           <span className="joint-num">★ {r.number}</span>
@@ -80,11 +80,11 @@ export default function App() {
           <span className="num">{r.number}</span>
         ),
     },
-    {key: 'boardIndex', header: 'Board', width: proportional(1), renderCell: r => num(r, String(r.boardIndex))},
-    {key: 'segIndex', header: 'Seg', width: proportional(1), renderCell: r => num(r, String(r.segIndex))},
-    {key: 'left', header: 'Left', width: proportional(1), renderCell: r => num(r, r.left)},
-    {key: 'center', header: 'Center', width: proportional(1), renderCell: r => num(r, r.center)},
-    {key: 'right', header: 'Right', width: proportional(1), renderCell: r => num(r, r.right)},
+    {key: 'boardIndex', header: 'Board', width: proportional(0.7, {minWidth: 42}), renderCell: r => num(r, String(r.boardIndex))},
+    {key: 'segIndex', header: 'Seg', width: proportional(0.55, {minWidth: 36}), renderCell: r => num(r, String(r.segIndex))},
+    {key: 'left', header: 'Left', width: proportional(1.1, {minWidth: 58}), renderCell: r => num(r, r.left)},
+    {key: 'center', header: 'Center', width: proportional(1.1, {minWidth: 58}), renderCell: r => num(r, r.center)},
+    {key: 'right', header: 'Right', width: proportional(1.1, {minWidth: 58}), renderCell: r => num(r, r.right)},
   ];
 
   return (
@@ -129,7 +129,7 @@ export default function App() {
             <p className="formula-line">
               center(m,k) = (segmentLength × k + edgeOffset) + m × (boardLength + gap)
             </p>
-            <h3 className="section-title">輸入參數</h3>
+            <h3 className="section-title">輸入參數 (mm)</h3>
             <div className="form-grid">
               {FIELDS.map(f => (
                 <TextInput
@@ -137,6 +137,8 @@ export default function App() {
                   label={f.label}
                   value={values[f.key]}
                   inputMode="decimal"
+                  size="lg"
+                  controlClassName="field-control"
                   onChange={v => setValues(prev => ({...prev, [f.key]: v}))}
                 />
               ))}

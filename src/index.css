@@ -45,7 +45,7 @@ body {
   position: relative;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 36px 24px 72px;
+  padding: 36px 24px calc(72px + env(safe-area-inset-bottom));
 }
 
 /* ---------- header on blue ---------- */
@@ -60,7 +60,9 @@ body {
 
 .eyebrow {
   margin: 0 0 6px;
-  color: #8ff5c8;
+  color: #eafff3;
+  font-weight: 700;
+  text-shadow: 0 1px 8px rgba(31, 52, 130, 0.35);
   font-size: 14px;
   font-weight: 600;
 }
@@ -142,7 +144,7 @@ body {
 .balance-label {
   display: block;
   font-size: 13px;
-  color: #7c87a6;
+  color: #5f6d94;
 }
 
 .balance-status {
@@ -169,19 +171,19 @@ body {
 .balance-value span {
   font-size: 18px;
   font-weight: 600;
-  color: #7c87a6;
+  color: #5f6d94;
 }
 
 .balance-meta {
   margin-top: 6px;
   font-size: 13px;
-  color: #7c87a6;
+  color: #5f6d94;
   font-variant-numeric: tabular-nums;
 }
 
 .formula-line {
-  color: #93a0bd;
-  font-size: 11.5px;
+  color: #5f6d94;
+  font-size: 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   margin: 14px 2px 0;
   overflow-wrap: break-word;
@@ -199,26 +201,40 @@ body {
   color: #1c2a5e;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.55;
+  padding-bottom: 3px;
 }
 
-.form-grid input {
+/* Astryx TextInput 嘅外框先係要上色嗰層，入面 input 本身保持透明，
+   避免雙重藥丸框錯位 */
+.field-control {
   background: #edf1fa;
   border: 1.5px solid transparent;
   border-radius: 14px;
-  min-height: 50px;
+  min-height: 54px;
   padding: 0 14px;
+  box-shadow: none;
+}
+
+.field-control:focus-within {
+  background: #ffffff;
+  border-color: #1f8cff;
+  box-shadow: 0 0 0 4px rgba(31, 140, 255, 0.16);
+}
+
+.form-grid input {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  padding: 0;
+  width: 100%;
   color: #1c2a5e;
   font-size: 17px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   box-shadow: none;
-}
-
-.form-grid input:focus {
-  background: #ffffff;
-  border-color: #1f8cff;
   outline: none;
-  box-shadow: 0 0 0 4px rgba(31, 140, 255, 0.16);
 }
 
 /* ---------- Request / Pay pill buttons ---------- */
@@ -292,7 +308,7 @@ body {
   display: block;
   margin-top: 2px;
   font-size: 12.5px;
-  color: #7c87a6;
+  color: #5f6d94;
 }
 
 .error-box {
@@ -300,7 +316,7 @@ body {
 }
 
 .live-note {
-  color: #93a0bd;
+  color: #5f6d94;
   font-size: 12.5px;
   margin: 16px 2px 0;
   line-height: 1.55;
@@ -323,7 +339,7 @@ body {
 .results-meta {
   display: block;
   margin-top: 3px;
-  color: #7c87a6;
+  color: #5f6d94;
   font-size: 13.5px;
   font-variant-numeric: tabular-nums;
 }
@@ -351,29 +367,34 @@ body {
 
 .results-card table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
 
 .results-card th {
-  color: #93a0bd;
-  font-size: 11.5px;
+  color: #5f6d94;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: right;
-  padding: 12px 10px 8px;
+  padding: 12px 6px 8px;
   border-bottom: 1px solid #e6ebf7;
   background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .results-card td {
   color: #1c2a5e;
   font-size: 15px;
   text-align: right;
-  padding: 11px 10px;
+  padding: 11px 6px;
   border-bottom: 1px solid #eef2fa;
   background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .results-card th:first-child,
@@ -404,11 +425,11 @@ body {
   gap: 6px 14px;
   margin-top: 14px;
   font-size: 13px;
-  color: #7c87a6;
+  color: #5f6d94;
 }
 
 .empty-state {
-  color: #7c87a6;
+  color: #5f6d94;
   padding: 28px 4px;
   text-align: center;
 }
@@ -428,7 +449,7 @@ body {
 
 @media (max-width: 560px) {
   .app-shell {
-    padding: 24px 14px 48px;
+    padding: 24px 14px calc(48px + env(safe-area-inset-bottom));
   }
   .app-header {
     padding-right: 104px;
@@ -509,4 +530,11 @@ body {
   .joint-num {
     color: #111111;
   }
+}
+
+/* iPhone 直接用：唔好有 tap 灰閃、唔好 double-tap zoom 延遲 */
+button,
+input {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
