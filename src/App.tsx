@@ -183,7 +183,7 @@ export default function App() {
                 <Banner status="error" title={result.error} collapsible={false} />
               </div>
             )}
-            <p className="live-note">參數改完即刻自動計，唔使㩒 Calculate（個掣保留俾習慣用）。</p>
+            <p className="live-note">參數改完即刻自動計，唔使㩒 Calculate。</p>
           </Card>
         </div>
 

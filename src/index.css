@@ -588,3 +588,12 @@ input {
     color: #3f4e78;
   }
 }
+
+/* Astryx Table 欄位有 60px 最小闊度地板，窄屏會令成表溢出；
+   比例闊度已經夠分，呢度放行佢縮到啱卡內闊 */
+.results-card table,
+.results-card col,
+.results-card th,
+.results-card td {
+  min-width: 0 !important;
+}
