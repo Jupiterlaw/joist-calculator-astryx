@@ -91,7 +91,7 @@ export default function App() {
     <div className="app-shell">
       <header className="app-header">
         <div>
-          <p className="eyebrow">‹ Jupiter's Design Limited</p>
+          <p className="eyebrow">Jupiter's Design Limited</p>
           <h1>Joist Layout Calculator</h1>
           <p className="app-sub">龍骨佈局計算器</p>
         </div>
@@ -164,16 +164,16 @@ export default function App() {
               <div className="tile-row">
                 <div className="stat-tile">
                   <span className="tile-icon" aria-hidden="true">
-                    ↑
+                    ▦
                   </span>
                   <span className="tile-value">{result.boardCount}</span>
                   <span className="tile-label">Boards</span>
                 </div>
                 <div className="stat-tile">
                   <span className="tile-icon" aria-hidden="true">
-                    ↓
+                    ★
                   </span>
-                  <span className="tile-value">★ {result.jointCount}</span>
+                  <span className="tile-value">{result.jointCount}</span>
                   <span className="tile-label">Board joints</span>
                 </div>
               </div>
@@ -195,8 +195,7 @@ export default function App() {
                 <span className="results-meta">{result.meta} · positions in mm</span>
               </div>
               <div className="results-actions no-print">
-                <span className="sort-note">Sort by position</span>
-                <Button label="🖨 列印" variant="secondary" size="sm" onClick={() => window.print()} />
+                <Button label="Print" variant="secondary" size="sm" onClick={() => window.print()} />
               </div>
             </div>
           {result.rows.length > 0 ? (
