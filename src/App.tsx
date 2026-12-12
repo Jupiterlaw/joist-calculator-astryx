@@ -80,7 +80,7 @@ export default function App() {
           <span className="num">{r.number}</span>
         ),
     },
-    {key: 'boardIndex', header: 'Board', width: proportional(0.7, {minWidth: 42}), renderCell: r => num(r, String(r.boardIndex))},
+    {key: 'boardIndex', header: 'Board', width: proportional(0.85, {minWidth: 42}), renderCell: r => num(r, String(r.boardIndex))},
     {key: 'segIndex', header: 'Seg', width: proportional(0.55, {minWidth: 36}), renderCell: r => num(r, String(r.segIndex))},
     {key: 'left', header: 'Left', width: proportional(1.1, {minWidth: 58}), renderCell: r => num(r, r.left)},
     {key: 'center', header: 'Center', width: proportional(1.1, {minWidth: 58}), renderCell: r => num(r, r.center)},
@@ -174,7 +174,7 @@ export default function App() {
                     ★
                   </span>
                   <span className="tile-value">{result.jointCount}</span>
-                  <span className="tile-label">Board joints</span>
+                  <span className="tile-label">★ flagged joints</span>
                 </div>
               </div>
             )}
@@ -213,10 +213,10 @@ export default function App() {
               <Table data={result.rows} columns={columns} idKey="number" hasHover />
               <div className="summary-footer">
                 <span>
-                  <span className="joint-num">★ Board Joint</span> — joists near board ends highlighted
+                  <span className="joint-num">★ flagged joint</span> — joist near a board end; 0 is normal at small edge offset
                 </span>
                 <span>
-                  Segment <strong>{result.segmentLength?.toFixed(2)} mm</strong>
+                  {result.meta} · Segment <strong>{result.segmentLength?.toFixed(2)} mm</strong>
                 </span>
               </div>
             </>
