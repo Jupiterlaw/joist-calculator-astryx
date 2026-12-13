@@ -1,8 +1,13 @@
 // 計算邏輯由舊版 index.html 嘅 calculate() 逐字移植 —— 公式、常數、
-// 取位、驗證順序、錯誤訊息全部原樣保留，只係將 DOM 讀寫改成純函數回傳值。
+// 驗證順序、錯誤訊息全部原樣保留，只係將 DOM 讀寫改成純函數回傳值。
+// 顯示取位按 Jupiter 13/12/2026 要求改為四捨五入到整數 mm
+// （內部計算仍用精確值，只係輸出嗰陣先取整）。
 // 原始碼對照：original/index.html（repo Jupiterlaw/joist_calculater）
 
 export const MAX_BOARDS = 200;
+
+/** 四捨五入到整數 mm（負數按絕對值取整，同 Excel ROUND 一致） */
+const roundMm = (v: number): string => String(Math.sign(v) * Math.round(Math.abs(v)));
 
 export interface JoistInputs {
   lengthSite: number;
@@ -89,9 +94,9 @@ export function calculateJoistLayout(input: JoistInputs): CalcResult {
         boardIndex: m,
         segIndex: k,
         number: rows.length + 1,
-        left: left.toFixed(2),
-        center: center.toFixed(2),
-        right: right.toFixed(2),
+        left: roundMm(left),
+        center: roundMm(center),
+        right: roundMm(right),
         isJoint,
       });
     }

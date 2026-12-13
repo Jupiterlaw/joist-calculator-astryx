@@ -116,7 +116,7 @@ export default function App() {
                     <span> joists</span>
                   </div>
                   <div className="balance-meta">
-                    Segment {result.segmentLength.toFixed(1)} mm (n={result.nSeg}) · Max{' '}
+                    Segment {result.segmentLength.toFixed(0)} mm (n={result.nSeg}) · Max{' '}
                     {parseFloat(values.maxSpacing).toFixed(0)} mm
                   </div>
                 </>
@@ -207,7 +207,7 @@ export default function App() {
                   </span>
                 ))}
                 <span>
-                  Segment: {result.segmentLength?.toFixed(2)} mm · {result.meta}
+                  Segment: {result.segmentLength?.toFixed(0)} mm · {result.meta}
                 </span>
               </div>
               <Table data={result.rows} columns={columns} idKey="number" hasHover />
@@ -216,7 +216,7 @@ export default function App() {
                   <span className="joint-num">★ flagged joint</span> — joist near a board end; 0 is normal at small edge offset
                 </span>
                 <span>
-                  {result.meta} · Segment <strong>{result.segmentLength?.toFixed(2)} mm</strong>
+                  {result.meta} · Segment <strong>{result.segmentLength?.toFixed(0)} mm</strong>
                 </span>
               </div>
             </>
